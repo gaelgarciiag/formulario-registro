@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Registro</title>
+    <link rel="stylesheet" href="estilos/estilos.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Crear Cuenta</h1>
+    </header>
+
+    <main>
+        <form id="formulario">
+
+            <label>Nombre *:</label>
+            <input type="text" id="nombre"> <br>
+
+            <label>Apellido 1 *:</label>
+            <input type="text" id="apellido1"> <br>
+
+            <label>Apellido 2:</label>
+            <input type="text" id="apellido2"><br>
+
+            <label>Fecha de nacimiento *:</label>
+            <input type="date" id="fecha"> <br>
+
+            <label>Correo electrónico *:</label>
+            <input type="text" id="email"> <br>
+
+            <label>Contraseña *:</label>
+            <input type="password" id="password"> <br>
+
+            <label>Repetir contraseña *:</label>
+            <input type="password" id="password2"> <br>
+
+            <button type="button" onclick="validarFormulario()">Crear cuenta</button>
+            <p id="error"></p>
+        </form>
+    </main>
+
+    <script>
+        function validarFormulario() {
+
+            let nombre = document.getElementById("nombre").value;
+            let apellido1 = document.getElementById("apellido1").value;
+            let fecha = document.getElementById("fecha").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let password2 = document.getElementById("password2").value;
+            let error = document.getElementById("error");
+            let mensaje = document.getElementById("mensaje-exito");
+
+            error.textContent = "";
+            error.style.color = "red";
+
+            if (!nombre || !apellido1 || !fecha || !email || !password || !password2) {
+                error.textContent = "Todos los campos obligatorios deben estar rellenos.";
+                return;
+            }
+
+            if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+                error.textContent = "El formato del email no es correcto.";
+                return;
+            }
+
+            let hoy = new Date();
+            let fechaNacimiento = new Date(fecha);
+
+            if (fechaNacimiento > hoy) {
+                error.textContent = "La fecha de nacimiento no puede ser futura.";
+                return;
+            }
+
+            let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
+            let mes = hoy.getMonth() - fechaNacimiento.getMonth();
+
+            if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
+                edad--;
+            }
+
+            if (edad < 18) {
+                error.textContent = "Debes ser mayor de edad para registrarte.";
+                return;
+            }
+
+            if (password.length < 8) {
+                error.textContent = "La contraseña debe tener al menos 8 caracteres.";
+                return;
+            }
+
+            if (password !== password2) {
+                error.textContent = "Las contraseñas no coinciden.";
+                return;
+            }
+
+            document.body.style.backgroundColor = "#c8f7c5";
+            alert ("Se ha creado correctamente la cuenta de " + nombre + " " + apellido1);
+        }
+    </script>
+
+</body>
+
+</html>
